@@ -7,9 +7,16 @@ Building it needs Steinberg's ASIO SDK; using it in a product needs Steinberg's 
 ## What the build does
 
 With `--features asio`, `pa-sys/build.rs` turns on `PA_USE_ASIO` in the vendored
-PortAudio's CMake, which downloads `asiosdk.zip` from <https://www.steinberg.net/asiosdk>
-into the build directory (PortAudio's own logic — see its `CMakeLists.txt`), extracts it,
-and compiles `pa_asio.cpp` against it. Nothing from the SDK is checked into this
+PortAudio's CMake, which downloads the SDK into the build directory as `asiosdk.zip`,
+checks its SHA-256, extracts it, and compiles `pa_asio.cpp` against it.
+
+The download is pinned to **ASIO SDK 2.3.4**, from Steinberg's versioned URL
+(<https://download.steinberg.net/sdk_downloads/ASIO-SDK_2.3.4_2025-10-15.zip>). Upstream
+PortAudio fetches <https://www.steinberg.net/asiosdk>, which always serves the newest SDK, and
+`pa_asio.cpp` does not build against 2.3.5 (2026-12-10): that release includes its headers
+relative to the SDK root and changes `ASIOInt32` from `long` to `int32_t` (PortAudio issue
+#1209). The pin is a local change to the vendored `CMakeLists.txt`; drop it once PortAudio
+builds against the newer SDK. Nothing from the SDK is checked into this
 repository, and the SDK is never redistributed; only the resulting binary carries code
 compiled from it.
 
@@ -17,7 +24,7 @@ To use a copy you already have — or to build offline — point `ASIO_SDK_ZIP_P
 zip:
 
 ```powershell
-$env:ASIO_SDK_ZIP_PATH = "C:\sdk\asiosdk_2.3.3_2019-06-14.zip"
+$env:ASIO_SDK_ZIP_PATH = "C:\sdk\ASIO-SDK_2.3.4_2025-10-15.zip"
 npm run app:build -- --features asio
 ```
 

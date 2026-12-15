@@ -16,7 +16,7 @@ Libraries, SDKs and frameworks the project is built on or bundles.
 Licence: MIT (PortAudio Portable Real-Time Audio Library licence)  
 Copyright: 1999-2006 Ross Bencina and Phil Burk
 
-Vendored under src-tauri/crates/pa-sys/vendor/portaudio as a pinned snapshot of upstream master (a4dbf68c, 2026-09-04), trimmed to sources, headers and CMake files, and built from source by the crate's build.rs.
+Vendored under src-tauri/crates/pa-sys/vendor/portaudio as a pinned snapshot of upstream master (a4dbf68c, 2026-09-04), trimmed to sources, headers and CMake files, and built from source by the crate's build.rs. One local change: CMakeLists.txt downloads ASIO SDK 2.3.4 from Steinberg's versioned URL, checked by SHA-256, instead of the newest SDK.
 
 The whole device layer: one callback that reaches CoreAudio, ASIO, WASAPI, WDM-KS, DirectSound, MME and ALSA, and whose duplex form puts the recording on the same frame clock as the signal played.
 
