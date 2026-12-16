@@ -209,9 +209,15 @@ if(WIN32)
       if(NOT ASIO_SDK_ZIP_PATH)
         set(ASIO_SDK_ZIP_PATH "${CMAKE_CURRENT_BINARY_DIR}/asiosdk.zip")
       endif()
-      message(STATUS "Downloading ASIO SDK... ${ASIO_SDK_ZIP_PATH}")
-      file(DOWNLOAD "https://www.steinberg.net/asiosdk"
+      # SoundBench: pinned to ASIO SDK 2.3.4 at Steinberg's own versioned URL, not
+      # https://www.steinberg.net/asiosdk, which always serves the newest SDK. 2.3.5
+      # (2026-12-10) moved its headers to root-relative includes and made ASIOInt32 an
+      # int32_t, and pa_asio.cpp does not build against it yet (PortAudio issue #1209).
+      set(ASIO_SDK_URL "https://download.steinberg.net/sdk_downloads/ASIO-SDK_2.3.4_2025-10-15.zip")
+      message(STATUS "Downloading ASIO SDK... ${ASIO_SDK_URL} -> ${ASIO_SDK_ZIP_PATH}")
+      file(DOWNLOAD "${ASIO_SDK_URL}"
         "${ASIO_SDK_ZIP_PATH}"
+        EXPECTED_HASH SHA256=d5ebf0c20dd2c5f43771fd0c1418f4b361bf52434ee670097cfa6b3a335e2eca
         STATUS ASIO_DOWNLOAD_STATUS
         SHOW_PROGRESS
       )
