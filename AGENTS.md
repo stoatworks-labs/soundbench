@@ -29,6 +29,7 @@ src/
 src-tauri/
   src/lib.rs              Tauri commands: startup/rescan, device_detail, run_test, settings, save
   crates/pa-sys/          hand-written PortAudio FFI; build.rs compiles vendor/portaudio with cmake
+  crates/permissions/     vendored from av-launcher: the macOS permission check at launch. Don't edit here.
   crates/soundbench-dsp/  signal.rs (generators), latency.rs, response.rs (sweep), tone.rs,
                           noise.rs, transfer.rs, stability.rs, fft.rs, window.rs
   crates/soundbench-audio/

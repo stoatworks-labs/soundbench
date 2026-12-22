@@ -220,6 +220,13 @@ pub fn run() {
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .manage(AppState { engine: Mutex::new(None), cancel: Arc::new(AtomicBool::new(false)), running: AtomicBool::new(false) })
+        .setup(|_| {
+            permissions::check_at_launch(&[permissions::Request::new(
+                permissions::Permission::Microphone,
+                "Without it, every audio input reads as silence and no interface can be measured.",
+            )]);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![startup, rescan, device_detail, run_test, cancel_test, is_running, save_text, show_asio_panel, load_settings, save_settings])
         .run(tauri::generate_context!())
         .expect("error while running SoundBench");

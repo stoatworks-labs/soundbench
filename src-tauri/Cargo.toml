@@ -13,12 +13,13 @@ name = "soundbench_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [workspace]
-members = ["crates/pa-sys", "crates/soundbench-dsp", "crates/soundbench-audio"]
+members = ["crates/pa-sys", "crates/permissions", "crates/soundbench-dsp", "crates/soundbench-audio"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+permissions = { path = "crates/permissions" }
 soundbench-audio = { path = "crates/soundbench-audio" }
 soundbench-dsp = { path = "crates/soundbench-dsp" }
 tauri = { version = "2", features = [] }

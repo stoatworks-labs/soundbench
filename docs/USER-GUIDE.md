@@ -26,6 +26,10 @@ clipping. If the interface has a line/instrument switch on that input, use line.
 sample rate and buffer size will change while SoundBench runs a test, and a DAW using the same
 device will hear it.
 
+**Allow the microphone** (macOS). SoundBench asks when it first opens, because macOS counts every
+audio input as a microphone. If you said no, every recording is silence: turn it back on in
+**System Settings → Privacy & Security → Microphone**.
+
 ## The setup column
 
 - **Audio API.** CoreAudio on a Mac. On Windows: WASAPI, WDM-KS, DirectSound, MME, and ASIO if
